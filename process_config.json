@@ -1,0 +1,53 @@
+{
+  "_说明": "本文件由客户工艺员维护，是'何时该报警'的唯一决策入口。模型只输出建议阈值与回放预估，不覆盖工艺员的最终取值。",
+  "process": {
+    "工序": "单工序-单品类-月换型1至3次",
+    "feature_dim": 8,
+    "sampling_hz": 1
+  },
+  "工艺员决策": {
+    "alarm_threshold": null,
+    "_alarm_threshold说明": "null = 采用模型在搜索范围内给出的建议值；填数值则直接以工艺员取值为准，模型只回放该取值下的误检/漏检/停线预估",
+    "alarm_threshold_range": [
+      2.0,
+      8.0
+    ],
+    "max_false_alarm_rate": 0.05,
+    "fn_cost": 5.0,
+    "fp_cost": 1.0,
+    "fallback_margin": 0.35,
+    "_fallback_margin说明": "阈值附近的灰色带宽，落入带内自动回退到人工/规则，不擅自报警也不擅自放行",
+    "debounce_k": 2,
+    "_debounce_k说明": "连续 k 次判定异常才真正报警，未达 k 次按回退处理，防止单点抖动停线"
+  },
+  "回退与硬规则": {
+    "hard_rules": [
+      {
+        "feature": 1,
+        "op": ">",
+        "value": 4.0,
+        "desc": "工艺上限硬规则：特征1超过4.0直接报警"
+      },
+      {
+        "feature": 4,
+        "op": "<",
+        "value": -4.0,
+        "desc": "工艺下限硬规则：特征4低于-4.0直接报警"
+      }
+    ],
+    "_hard_rules说明": "置信度不足时先过硬规则，规则不命中转人工复判",
+    "t_line_stop_true_min": 6.0,
+    "_t_line_stop_true_min说明": "确认为异常后的单次处置停线分钟数",
+    "t_line_stop_false_min": 12.0,
+    "_t_line_stop_false_min说明": "误报触发的非必要停线分钟数（排查耗时更长）",
+    "t_manual_min": 1.5,
+    "_t_manual_min说明": "人工复判工时，不停线，不计入停线时长"
+  },
+  "标定约束": {
+    "max_real_anomaly_samples": 20,
+    "max_normal_cal_samples": 20,
+    "synth_weight": 0.3,
+    "n_synth": 160,
+    "shrinkage_alpha": 0.6
+  }
+}
