@@ -1,5 +1,9 @@
 # 少样本工况适配工具链 MVP
 
+**在线阅读**：[GitHub](https://github.com/johboby/fewshot-changeover-mvp) ｜ [Gitee](https://gitee.com/deepcy/fewshot-changeover-mvp) ｜ [GitCode](https://gitcode.com/a313136031/fewshot-changeover-mvp)
+**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/fewshot-changeover-mvp/wiki)
+
+
 > 面向**单一工序、单一品类、月换型 1–3 次的中小加工厂**：异常样本个位数到二十以内、换型后不能停线、没有大样本与稳定工况。
 
 ## 这个 MVP 做什么
@@ -82,3 +86,17 @@ MVP 产生 219 次回退（人工工时 328.5 min，**不停线**），其中真
 2. 让工艺员用决策台定阈值与硬规则，把"何时报警"的权责落到人；
 3. 在一次真实换型中记录**误检/漏检与停线时长相对基线的改善**，这才是机会卡要求的最小验证；
 4. 若改善稳定，再考虑把标定流程封装成换型 SOP，而不是扩模型。
+
+## 相关项目
+
+- [roi-takt-simulator-mvp](https://github.com/johboby/roi-takt-simulator-mvp) — 按工位拆解节拍与投入产出，测算自动化 ROI
+- [delta-v-diag-mvp](https://github.com/johboby/delta-v-diag-mvp) — GP-UCB 轨迹的 ΔV(t) 符号预警诊断工具
+- [product-mvp](https://github.com/johboby/product-mvp) — 产品 MVP 定义、验收文档与构建工具包
+
+## 联系与交流
+
+- **公众号**：揽月界（企业介绍与产品动态）
+- **邮箱**：samhoclub@163.com
+- **微信**：cy321one
+- **博客**：https://johboby.github.io/lanyuejie-blog/
+- **问题反馈**：提交 [Issues](https://github.com/johboby/fewshot-changeover-mvp/issues)，或通过邮箱/微信联系
