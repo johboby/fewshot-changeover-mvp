@@ -1,7 +1,7 @@
 # 少样本工况适配工具链 MVP
 
 **在线阅读**：[GitHub](https://github.com/johboby/fewshot-changeover-mvp) ｜ [Gitee](https://gitee.com/deepcy/fewshot-changeover-mvp) ｜ [GitCode](https://gitcode.com/a313136031/fewshot-changeover-mvp)
-**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/fewshot-changeover-mvp/wiki)
+**详细文档**：[docs/index.md](docs/index.md)
 
 
 > 面向**单一工序、单一品类、月换型 1–3 次的中小加工厂**：异常样本个位数到二十以内、换型后不能停线、没有大样本与稳定工况。
